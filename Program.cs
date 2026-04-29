@@ -4,14 +4,13 @@ using System.Collections.Generic;
 namespace BikeShareSP
 {
     class Program
-    {
-        // Estrutura de dados simples para simular o banco de dados (UC1)
+    {    
         static List<string> bicicletas = new List<string> { "Caloi City - ID 001", "Monark Urban - ID 002" };
 
         static void Main(string[] args)
         {
             Console.WriteLine("=== BikeShare SP - Sistema de Gestão (Versão Alpha) ===");
-            
+
             bool emExecucao = true;
             while (emExecucao)
             {
@@ -27,19 +26,21 @@ namespace BikeShareSP
                 switch (opcao)
                 {
                     case "1":
-                        ListarBikes(); // Implementado (UC1)
+                        ListarBikes(); 
                         break;
+
                     case "2":
-                        // TODO: Implementar Cadastro conforme [REQ-02] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        CadastrarBike(); 
                         break;
+
                     case "3":
-                        // TODO: Implementar Lógica de Aluguel conforme [REQ-03] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        AlugarBike();
                         break;
+
                     case "0":
                         emExecucao = false;
                         break;
+
                     default:
                         Console.WriteLine("Opção inválida!");
                         break;
@@ -53,6 +54,46 @@ namespace BikeShareSP
             foreach (var bike in bicicletas)
             {
                 Console.WriteLine($"- {bike}");
+            }
+        }
+
+        static void CadastrarBike()
+        {
+            Console.Write("Digite o nome da nova bicicleta: ");
+            string nome = Console.ReadLine();
+
+            if (nome == "")
+            {
+                Console.WriteLine("Erro: não é permitido cadastrar nomes vazios.");
+            }
+            else
+            {
+                bicicletas.Add(nome);
+                Console.WriteLine("Bicicleta cadastrada com sucesso!");
+            }
+        }
+
+        static void AlugarBike()
+        {
+            Console.Write("Digite o nome da bicicleta para alugar: ");
+            string nome = Console.ReadLine();
+
+            bool encontrada = false;
+
+            for (int i = 0; i < bicicletas.Count; i++)
+            {
+                if (bicicletas[i] == nome)
+                {
+                    bicicletas.RemoveAt(i);
+                    Console.WriteLine("Bicicleta removida da lista (alugada).");
+                    encontrada = true;
+                    break;
+                }
+            }
+
+            if (!encontrada)
+            {
+                Console.WriteLine("Erro: bicicleta não encontrada.");
             }
         }
     }
